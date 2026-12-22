@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <button class="new-chat-btn" id="new-chat-btn">
+                    <span class="btn-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14" />
+                            <path d="M12 5v14" />
+                        </svg>
+                    </span>
+                    محادثة جديدة
+                </button>
+            </div>
+
+            <div class="history-list" id="history-list">
+                <!-- Dynamically generated chat history will appear here -->
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="profile-btn">
+                    <div class="avatar-circle user-avatar">م</div>
+                    <span>المدير التنفيذي</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-gradient-blur"></div>
+
+            <div class="chat-container view-state active" id="initial-view">
+                <div class="hero-center">
+                    <div class="sparkle-logo">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="url(#welcome-gradient)" stroke="none">
+                            <defs>
+                                <linearGradient id="welcome-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#4e8cff" />
+                                    <stop offset="50%" stop-color="#b15bff" />
+                                    <stop offset="100%" stop-color="#ff7f7f" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z" />
+                        </svg>
+                    </div>
+                    <h1>كيف يمكنني مساعدتك اليوم؟</h1>
+                </div>
+
+                <div class="suggestion-cards">
+                    <div class="card">
+                        <span class="card-icon">⚡</span>
+                        <span class="card-title">إنشاء خطة عمل شاملة</span>
+                        <span class="card-desc">لمشروع تكنولوجي جديد</span>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">💡</span>
+                        <span class="card-title">عصف ذهني لأفكار تسويقية</span>
+                        <span class="card-desc">لحملة نهاية العام</span>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">📄</span>
+                        <span class="card-title">تلخيص مستند</span>
+                        <span class="card-desc">تحويل تقرير مطول إلى ملخص</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-container view-state" id="chat-view">
+                <div class="chat-scroll-area" id="chat-scroll-area">
+                    <!-- Messages injected here -->
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-wrapper-outer">
+                    <input type="file" id="file-input" accept="*/*" style="display: none;">
+                    <div id="attached-files-container"></div>
+                    <div class="input-wrapper">
+                        <button class="icon-btn attach-btn" title="إرفاق ملف إكسل أو CSV">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path
+                                    d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                            </svg>
+                        </button>
+                        <textarea id="chat-input" placeholder="اكتب رسالتك للمساعد الذكي..." rows="1"></textarea>
+                        <button id="send-btn" class="icon-btn send-btn disabled">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="currentColor" stroke="none">
+                                <path d="M2 21l21-9L2 3v7l15 2-15 2v7z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="disclaimer">
+                   
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
